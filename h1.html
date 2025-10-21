@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #2e8b57;
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d4f8c4;
+    }
+
+    
+    section {
+      padding: 100px 20px;
+      min-height: 100vh;
+    }
+
+    section h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #2e8b57;
+      text-align: center;
+    }
+
+    
+    #home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2e8b57, #3cb371);
+      color: white;
+      text-align: center;
+    }
+
+    #home h1 {
+      color: white;
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    #home p {
+      color: #f0fff0;
+      font-size: 1.1em;
+      max-width: 600px;
+    }
+
+    .home-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .image-box {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: transform 0.4s ease;
+    }
+
+    .text-slide {
+      width: 300px;
+      color: white;
+      font-size: 1.1em;
+      line-height: 1.5;
+      transform: translateX(100%);
+      opacity: 0;
+      transition: all 0.6s ease;
+      text-align: left;
+    }
+
+    .image-box:hover + .text-slide,
+    .image-box:focus + .text-slide {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .image-box:hover img {
+      transform: scale(1.1);
+    }
+
+    
+    #education {
+      background: #ffffff;
+    }
+
+    .edu-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .edu-item {
+      width: 80%;
+      max-width: 700px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #e6f5ea;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transition: all 0.8s ease-out;
+    }
+
+    .edu-item.left { transform: translateX(-120px); }
+    .edu-item.right { transform: translateX(120px); }
+    .edu-item.show { opacity: 1; transform: translateX(0); }
+    .edu-item h3 { color: #2e8b57; margin-bottom: 5px; }
+
+    
+    .exp-container, .proj-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .exp-item, .proj-item {
+      width: 80%;
+      max-width: 700px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #e6f5ea;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transition: all 0.8s ease-out;
+      text-align: center;
+    }
+
+    .exp-item.left, .proj-item.left { transform: translateX(-120px); }
+    .exp-item.right, .proj-item.right { transform: translateX(120px); }
+    .exp-item.show, .proj-item.show { opacity: 1; transform: translateX(0); }
+    .exp-item h3, .proj-item h3 { color: #2e8b57; margin-bottom: 8px; }
+
+    
+    #resume {
+      background: #f0fff0;
+      text-align: center;
+    }
+
+    .resume-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .resume-table {
+      width: 80%;
+      max-width: 800px;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .resume-table th,
+    .resume-table td {
+      border: 1px solid #cce3d1;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .resume-table th.header {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      font-size: 1.1em;
+    }
+
+    .resume-table td strong {
+      color: #2e8b57;
+    }
+
+    .resume-table tr:nth-child(even) {
+      background-color: #f5fbf6;
+    }
+
+   
+/* ===== LAB ACTIVITIES (PHOTO STYLE WITH LABEL) ===== */
+#lab {
+  background-color: #f8fff9;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+#lab h1 {
+  color: #2e8b57;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+#lab p {
+  color: #555;
+  font-size: 1.1em;
+  margin-bottom: 40px;
+}
+
+.btnact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Each activity card looks like a polaroid photo */
+.btnact a {
+  position: relative;
+  width: 170px;
+  height: 210px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  color: #2e8b57;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Fake “photo” background */
+.btnact a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background: url('https://via.placeholder.com/170x130') center/cover no-repeat;
+  border-bottom: 4px solid #2e8b57;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* “Activity” label text */
+.btnact a .title {
+  font-size: 1.2em;
+  color: #2e8b57;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* Activity number text */
+.btnact a .num {
+  font-size: 2em;
+  color: #2e8b57;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Hover effect */
+.btnact a:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(46, 139, 87, 0.4);
+}
+
+/* Slight tilt like scattered photos */
+.btnact a:nth-child(odd) {
+  transform: rotate(-3deg);
+}
+.btnact a:nth-child(even) {
+  transform: rotate(3deg);
+}
+.btnact a:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btnact a {
+    width: 130px;
+    height: 170px;
+  }
+  .btnact a .num {
+    font-size: 1.6em;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .btnact a {
+    width: 130px;
+    height: 160px;
+    font-size: 1.5em;
+  }
+}
+
+
+    
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #2e8b57;
+      color: white;
+    }
+
+   
+    @media (max-width: 800px) {
+      .home-content { flex-direction: column; }
+      .text-slide {
+        transform: translateY(20px);
+        opacity: 0;
+        text-align: center;
+      }
+      .image-box:hover + .text-slide {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .edu-item { transform: translateY(40px); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#lab">Lab Activities</a></li>
+    </ul>
+  </nav>
+
+ 
+  <section id="home">
+    <h1>Hello, I'm Abegail Vivas</h1>
+    <p>Welcome to my portfolio! Hover or touch the picture to see more about me.</p>
+
+    <div class="home-content">
+      <div class="image-box" tabindex="0">
+        <img src="abby.jpg" alt="My Photo">
+      </div>
+      <div class="text-slide">
+        <h2>About Me</h2>
+        <p>I’m Abegail, a passionate student who loves blending art and technology. I enjoy creating web designs, solving coding challenges, and bringing ideas to life through digital creativity.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="education">
+    <h1>Education</h1>
+    <div class="edu-container">
+      <div class="edu-item left"><h3>Davao del Sur State College</h3><p>BS in Information Technology (2023 - Present)</p></div>
+      <div class="edu-item right"><h3>Davao del Sur School of Fisheries</h3><p>Senior High School Graduate (2021 - 2023)</p></div>
+      <div class="edu-item left"><h3>Holy Cross of Malalag Inc.</h3><p>High School Graduate (2017 - 2021)</p></div>
+      <div class="edu-item right"><h3>Baybay Elementary School</h3><p>Elementary Graduate (2015 - 2016)</p></div>
+    </div>
+  </section>
+
+ 
+  <section id="experience">
+    <h1>Experience</h1>
+    <div class="exp-container">
+      <div class="exp-item left"><h3>2024</h3><p>Created a mini portfolio website as part of my web development course.</p></div>
+      <div class="exp-item right"><h3>2023</h3><p>Assisted in designing posters and layouts for school activities.</p></div>
+    </div>
+  </section>
+
+ 
+  <section id="project">
+    <h1>Projects</h1>
+    <div class="proj-container">
+      <div class="proj-item left"><h3>Portfolio Website</h3><p>A personal website built using HTML, CSS, and JavaScript showcasing education, experience, and design skills.</p></div>
+      <div class="proj-item right"><h3>Poster Design Collection</h3><p>Created multiple digital posters and infographics using Canva and Adobe Express for school and personal projects.</p></div>
+    </div>
+  </section>
+
+  
+  <section id="resume">
+    <h1>Resume</h1>
+    <div class="resume-container">
+      <table class="resume-table">
+        <tr><th colspan="2" class="header">Personal Information</th></tr>
+        <tr><td><strong>Full Name:</strong></td><td>Abegail Vivas</td></tr>
+        <tr><td><strong>Address:</strong></td><td>Malalag, Davao del Sur, Philippines</td></tr>
+        <tr><td><strong>Contact:</strong></td><td>+63 912 345 6789</td></tr>
+        <tr><td><strong>Email:</strong></td><td>abegail.vivas@example.com</td></tr>
+        <tr><td><strong>Objective:</strong></td><td>To apply my skills in technology and design to create innovative digital solutions and grow as an IT professional.</td></tr>
+
+        <tr><th colspan="2" class="header">Educational Background</th></tr>
+        <tr><td><strong>2023 – Present</strong></td><td><b>Davao del Sur State College</b> – BS in Information Technology</td></tr>
+        <tr><td><strong>2021 – 2023</strong></td><td><b>Davao del Sur School of Fisheries</b> – SHS Graduate</td></tr>
+        <tr><td><strong>2017 – 2021</strong></td><td><b>Holy Cross of Malalag Inc.</b> – High School Graduate</td></tr>
+        <tr><td><strong>2015 – 2016</strong></td><td><b>Baybay Elementary School</b> – Elementary Graduate</td></tr>
+
+        <tr><th colspan="2" class="header">Skills</th></tr>
+        <tr><td colspan="2">• Web Design (HTML, CSS, JS)<br>• Basic Programming (Java, C++)<br>• Graphic Design using Canva<br>• Communication & Teamwork</td></tr>
+
+        <tr><th colspan="2" class="header">Experience</th></tr>
+        <tr><td><strong>2024</strong></td><td>Created a mini portfolio website as part of my web development course.</td></tr>
+        <tr><td><strong>2023</strong></td><td>Assisted in designing posters and layouts for school activities.</td></tr>
+
+        <tr><th colspan="2" class="header">Character References</th></tr>
+        <tr><td colspan="2"><b>Mr. Juan Dela Cruz</b> – IT Instructor, Davao del Sur State College<br><b>Ms. Maria Santos</b> – SHS Adviser, Davao del Sur School of Fisheries</td></tr>
+      </table>
+    </div>
+  </section>
+
+  
+ <section id="lab"> 
+  <h1>Lab Activities</h1> 
+  <p>This section is for your lab work, academic exercises, or project summaries.</p> 
+  <div class="btnact">
+    <a href="activity 1/index.html"><span class="title">Activity</span><span class="num">1</span></a> 
+    <a href="activity 2/index.html"><span class="title">Activity</span><span class="num">2</span></a> 
+    <a href="activity 3/index.html"><span class="title">Activity</span><span class="num">3</span></a> 
+    <a href="activity 4/index.html"><span class="title">Activity</span><span class="num">4</span></a> 
+    <a href="activity 5/index.html"><span class="title">Activity</span><span class="num">5</span></a> 
+  </div> 
+</section>
+
+
+  
+  <footer>
+    <p>© 2025 Abegail Vivas | Portfolio Project</p>
+  </footer>
+
+  
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+        else entry.target.classList.remove('show');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.edu-item, .exp-item, .proj-item').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
